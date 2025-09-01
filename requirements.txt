@@ -1,0 +1,10 @@
+flask
+flask-cors
+google-generativeai
+pytesseract
+Pillow
+PyMuPDF
+python-docx
+reportlab
+uvicorn
+PyMuPDF

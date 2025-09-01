@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medical Reports Analyzer AI</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/style.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-blobs">
+    <span></span><span></span><span></span>
+  </div>
+
+  <header class="site-header">
+    <div class="logo">🩺 Medical Reports <strong>Analyzer AI</strong></div>
+    <div class="theme-toggle" id="themeToggle" title="Toggle theme">🌗</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Understand Your Medical Reports—Simply</h1>
+      <p>Upload MRI, X-Ray, CT, or any medical report. Get a clear explanation, key points, and future steps—then download as PDF.</p>
+    </section>
+
+    <section class="uploader">
+      <div class="card dropzone" id="dropzone">
+        <div class="dz-icon">⬆️</div>
+        <h2>Drag & drop your report here</h2>
+        <p>PDF, DOCX, JPG, PNG supported</p>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.jpg,.jpeg,.png" hidden />
+        <button id="browseBtn" class="btn">Browse File</button>
+      </div>
+
+      <div class="actions">
+        <button id="analyzeBtn" class="btn primary" disabled>Analyze Report</button>
+        <div id="loading" class="loading hidden">
+          <div class="spinner"></div>
+          <span>Analyzing with AI…</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="results-header">
+        <h2>Analysis Summary</h2>
+        <a id="downloadPdfBtn" class="btn outline hidden" href="#" download>⬇️ Download PDF</a>
+      </div>
+
+      <div class="grid">
+        <div class="result-card">
+          <h3>Title</h3>
+          <p id="r-title">—</p>
+        </div>
+
+        <div class="result-card">
+          <h3>Plain-Language Summary</h3>
+          <ul id="r-summary"></ul>
+        </div>
+
+        <div class="result-card">
+          <h3>Key Findings</h3>
+          <ul id="r-findings"></ul>
+        </div>
+
+        <div class="result-card">
+          <h3>What To Do Next</h3>
+          <ul id="r-recommendations"></ul>
+        </div>
+
+        <div class="result-card warning">
+          <h3>Possible Red Flags</h3>
+          <ul id="r-redflags"></ul>
+        </div>
+
+        <div class="result-card note">
+          <h3>Disclaimer</h3>
+          <p id="r-disclaimer">
+            This AI tool provides educational summaries only and is not a medical diagnosis.
+            Always consult a qualified clinician for decisions about your health.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Medical Reports Analyzer AI · Educational use only</p>
+  </footer>
+
+  <!-- JS: Load at the end so DOM is ready -->
+  <script src="/static/script.js"></script>
+</body>
+</html>
